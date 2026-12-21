@@ -1,0 +1,64 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add New Task | Student Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'planner/home.css' %}">
+    <link rel="stylesheet" href="{% static 'planner/add_task.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>Student <strong>Study Planner</strong></span>
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_schedule' %}">My Schedule</a>
+            <a href="{% url 'tasks' %}" class="active">Tasks</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="{% url 'logout' %}" class="signup-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="add-task-container">
+
+        <section class="task-header">
+            <span>STAY PRODUCTIVE</span>
+            <h1>Add a New Task</h1>
+            <p>Keep track of your academic activities and deadlines.</p>
+        </section>
+
+        <section class="task-form-card">
+
+            <h2>Task Details</h2>
+            <p>Enter the details of the task you want to complete.</p>
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <div class="form-fields">
+                    {{ form.as_p }}
+                </div>
+
+                <div class="form-actions">
+                    <button type="submit">Save Task</button>
+                    <a href="{% url 'tasks' %}">Cancel</a>
+                </div>
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+</html>

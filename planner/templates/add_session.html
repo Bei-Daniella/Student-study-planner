@@ -1,0 +1,49 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Study Session | Student Study Planner</title>
+    <link rel="stylesheet" href="{% static 'planner/home.css' %}">
+    <link rel="stylesheet" href="{% static 'planner/add_session.css' %}">
+</head>
+<body>
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>Student <strong>Study Planner</strong></span>
+        </div>
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_schedule' %}">My Schedule</a>
+            <a href="{% url 'tasks' %}">Tasks</a>
+        </nav>
+        <div class="nav-buttons">
+            <a href="{% url 'logout' %}" class="signup-btn">Logout</a>
+        </div>
+    </header>
+    <main class="session-container">
+        <section class="session-header">
+            <span>PLAN YOUR LEARNING</span>
+            <h1>Add a Study Session</h1>
+            <p>Schedule your study time and stay organized.</p>
+        </section>
+        <section class="session-form-card">
+            <h2>Study Session Details</h2>
+            <p>Fill in the information below to schedule your session.</p>
+            <form method="POST">
+                {% csrf_token %}
+                <div class="form-fields">
+                    {{ form.as_p }}
+                </div>
+                <div class="form-actions">
+                    <button type="submit">Save Study Session</button>
+                    <a href="{% url 'dashboard' %}">Cancel</a>
+                </div>
+            </form>
+        </section>
+    </main>
+</body>
+</html>

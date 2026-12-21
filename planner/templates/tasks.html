@@ -39,9 +39,9 @@
             <h1>My Study Tasks</h1>
             <p>Organize your assignments, deadlines and academic activities.</p>
 
-            <a href="{% url 'dashboard' %}" class="add-task-btn">
-                + Add New Task
-            </a>
+            <a href="{% url 'add_task' %}" class="add-task-btn">
+    + Add New Task
+    </a>
         </section>
 
         <section class="task-summary">
@@ -89,6 +89,17 @@
                     {% else %}
                         <span class="task-status pending">Pending</span>
                     {% endif %}
+                    <form method="POST" action="{% url 'toggle_task' task.id %}">
+    {% csrf_token %}
+
+    <button type="submit" class="toggle-task-btn">
+        {% if task.is_completed %}
+            Mark as Pending
+        {% else %}
+            Mark as Completed
+        {% endif %}
+    </button>
+</form>
 
                 </div>
             {% empty %}

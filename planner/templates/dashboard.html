@@ -23,8 +23,8 @@
         <nav>
             <a href="{% url 'home' %}">Home</a>
             <a href="{% url 'dashboard' %}" class="active">Dashboard</a>
-            <a href="#schedule-section">My Schedule</a>
-            <a href="#tasks-section">Tasks</a>
+            <a href="{% url 'my_schedule' %}">My Schedule</a>
+            <a href="{% url 'tasks' %}">Tasks</a>
             <a href="#progress-section">Progress</a>
             <a href="{% url 'home' %}">About</a>
         </nav>
@@ -102,6 +102,9 @@
                             <h2>Upcoming Study Sessions</h2>
                         </div>
                     </div>
+                    <a href="{% url 'add_session' %}" class="add-session-btn">
+                        + Add Study session
+                    </a>
 
                     {% for session in upcoming_sessions %}
                         <div class="schedule-item">

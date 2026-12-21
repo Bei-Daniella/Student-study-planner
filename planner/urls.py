@@ -7,4 +7,8 @@ urlpatterns = [
     path('login/', views.user_login, name='login'),
     path('dashboard/', views.dashboard, name='dashboard'),
     path('logout/', views.user_logout, name='logout'),
+    path('add-session/', views.add_session, name='add_session'),
+    path('my-schedule/', views.my_schedule, name='my_schedule'),
+    path('tasks/', views.tasks, name='tasks'),
+    path('tasks/', views.tasks, name='tasks'),
 ]

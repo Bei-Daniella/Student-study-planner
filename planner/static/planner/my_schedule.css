@@ -1,0 +1,142 @@
+body {
+    background: #f7f5ff;
+}
+
+.schedule-container {
+    max-width: 1200px;
+    margin: 45px auto;
+    padding: 25px 35px;
+}
+
+.schedule-header {
+    background: linear-gradient(135deg, #7045c5, #9b7be0);
+    padding: 40px;
+    border-radius: 18px;
+    color: white;
+    margin-bottom: 30px;
+}
+
+.schedule-header .section-label {
+    color: #eee5ff;
+}
+
+.schedule-header h1 {
+    font-size: 30px;
+    margin: 12px 0;
+}
+
+.schedule-header p {
+    color: #f0eaff;
+    margin-bottom: 25px;
+}
+
+.add-session-btn {
+    display: inline-block;
+    padding: 12px 20px;
+    background: white;
+    color: #7045c5;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.add-session-btn:hover {
+    background: #eee5ff;
+}
+
+.schedule-list {
+    display: grid;
+    gap: 18px;
+}
+
+.schedule-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    background: white;
+    padding: 25px;
+    border-radius: 14px;
+    box-shadow: 0 4px 18px rgba(80, 50, 130, 0.06);
+}
+
+.schedule-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eee7ff;
+    border-radius: 12px;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.schedule-info h2 {
+    color: #5635a5;
+    font-size: 19px;
+    margin: 0 0 6px;
+}
+
+.schedule-info p {
+    color: #777;
+    margin: 0 0 12px;
+}
+
+.schedule-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 18px;
+    color: #666;
+    font-size: 13px;
+}
+
+.empty-schedule {
+    text-align: center;
+    background: white;
+    padding: 55px 20px;
+    border-radius: 15px;
+}
+
+.empty-schedule span {
+    font-size: 45px;
+}
+
+.empty-schedule h2 {
+    color: #5635a5;
+    margin: 15px 0 8px;
+}
+
+.empty-schedule p {
+    color: #777;
+    margin-bottom: 20px;
+}
+
+.empty-schedule a {
+    display: inline-block;
+    padding: 11px 20px;
+    background: #7045c5;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+}
+
+@media (max-width: 650px) {
+    .schedule-container {
+        padding: 20px 15px;
+    }
+
+    .schedule-header {
+        padding: 25px;
+    }
+
+    .schedule-card {
+        align-items: flex-start;
+        padding: 18px;
+    }
+
+    .schedule-meta {
+        flex-direction: column;
+        gap: 8px;
+    }
+}

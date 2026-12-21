@@ -1,0 +1,109 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Tasks | Student Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'planner/home.css' %}">
+    <link rel="stylesheet" href="{% static 'planner/tasks.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>Student <strong>Study Planner</strong></span>
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_schedule' %}">My Schedule</a>
+            <a href="{% url 'tasks' %}" class="active">Tasks</a>
+            <a href="{% url 'dashboard' %}#progress-section">Progress</a>
+            <a href="{% url 'home' %}">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="{% url 'logout' %}" class="signup-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="tasks-container">
+
+        <section class="tasks-header">
+            <span class="section-label">STAY PRODUCTIVE</span>
+            <h1>My Study Tasks</h1>
+            <p>Organize your assignments, deadlines and academic activities.</p>
+
+            <a href="{% url 'dashboard' %}" class="add-task-btn">
+                + Add New Task
+            </a>
+        </section>
+
+        <section class="task-summary">
+            <div class="summary-card">
+                <h3>Total Tasks</h3>
+                <h2>{{ total_tasks }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Completed</h3>
+                <h2>{{ completed_tasks }}</h2>
+            </div>
+
+            <div class="summary-card">
+                <h3>Pending</h3>
+                <h2>{{ pending_tasks }}</h2>
+            </div>
+        </section>
+
+        <section class="tasks-list">
+
+            <div class="list-heading">
+                <h2>All My Tasks</h2>
+            </div>
+
+            {% for task in tasks %}
+                <div class="task-card">
+
+                    <div class="task-content">
+                        <h3>{{ task.title }}</h3>
+
+                        <p>
+                            {{ task.description|default:"No description provided." }}
+                        </p>
+
+                        {% if task.due_date %}
+                            <small>Due date: {{ task.due_date }}</small>
+                        {% else %}
+                            <small>No due date</small>
+                        {% endif %}
+                    </div>
+
+                    {% if task.is_completed %}
+                        <span class="task-status completed">Completed</span>
+                    {% else %}
+                        <span class="task-status pending">Pending</span>
+                    {% endif %}
+
+                </div>
+            {% empty %}
+                <div class="empty-tasks">
+                    <span>📝</span>
+                    <h2>No tasks yet</h2>
+                    <p>Your study tasks will appear here once you add them.</p>
+
+                    <a href="{% url 'dashboard' %}">Back to dashboard</a>
+                </div>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

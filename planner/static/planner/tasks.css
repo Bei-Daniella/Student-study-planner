@@ -173,3 +173,18 @@ body {
         flex-direction: column;
     }
 }
+
+.toggle-task-btn {
+    background: #7045c5;
+    color: white;
+    border: none;
+    padding: 9px 15px;
+    border-radius: 7px;
+    font-weight: 600;
+    cursor: pointer;
+    margin-top: 12px;
+}
+
+.toggle-task-btn:hover {
+    background: #5635a5;
+}

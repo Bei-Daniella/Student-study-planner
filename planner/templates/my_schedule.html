@@ -1,0 +1,81 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Schedule | Student Study Planner</title>
+
+    <link rel="stylesheet" href="{% static 'planner/home.css' %}">
+    <link rel="stylesheet" href="{% static 'planner/my_schedule.css' %}">
+</head>
+
+<body>
+
+    <header class="navbar">
+        <div class="logo">
+            <span class="logo-icon">🎓</span>
+            <span>Student <strong>Study Planner</strong></span>
+        </div>
+
+        <nav>
+            <a href="{% url 'home' %}">Home</a>
+            <a href="{% url 'dashboard' %}">Dashboard</a>
+            <a href="{% url 'my_schedule' %}" class="active">My Schedule</a>
+            <a href="{% url 'tasks' %}">Tasks</a>
+            <a href="{% url 'dashboard' %}#progress-section">Progress</a>
+            <a href="{% url 'home' %}">About</a>
+        </nav>
+
+        <div class="nav-buttons">
+            <a href="{% url 'logout' %}" class="signup-btn">Logout</a>
+        </div>
+    </header>
+
+    <main class="schedule-container">
+
+        <section class="schedule-header">
+            <span class="section-label">STAY ORGANIZED</span>
+            <h1>My Study Schedule</h1>
+            <p>View and organize all your planned study sessions.</p>
+
+            <a href="{% url 'add_session' %}" class="add-session-btn">
+                + Add Study Session
+            </a>
+        </section>
+
+        <section class="schedule-list">
+
+            {% for session in sessions %}
+                <div class="schedule-card">
+
+                    <div class="schedule-icon">📚</div>
+
+                    <div class="schedule-info">
+                        <h2>{{ session.title }}</h2>
+                        <p>{{ session.subject }}</p>
+
+                        <div class="schedule-meta">
+                            <span>📅 {{ session.scheduled_date }}</span>
+                            <span>🕒 {{ session.start_time }}</span>
+                            <span>⏱ {{ session.duration }} minutes</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            {% empty %}
+                <div class="empty-schedule">
+                    <span>📖</span>
+                    <h2>No study sessions yet</h2>
+                    <p>Your scheduled study sessions will appear here.</p>
+                    <a href="{% url 'add_session' %}">Create your first session</a>
+                </div>
+            {% endfor %}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
